@@ -1,0 +1,114 @@
+﻿@model List<AdminCylsys.Models.MagazineModel>
+
+@{
+    ViewBag.Title = "GetMagazine";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.4.1/css/responsive.dataTables.min.css" />
+
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+
+<main id="main" class="main">
+    <section class="section">
+        <h5 class="mb-3">Magazine Page</h5>
+
+        <div class="text-end mb-3">
+            <a href="/Magazine/Index" class="btn btn-sm text-white" style="background-color: #011045;">+ Add Review Form</a>
+        </div>
+
+        <hr />
+
+        <div style="width: 100%; overflow-x: auto;">
+            <table class="table table-striped table-bordered display nowrap" id="postandJob" style="width:100%">
+                <thead class="text-center text-white" style="background-color: #011045;">
+                    <tr>
+                        <th scope="col">S.No.</th>
+                        <th scope="col">Name</th>
+                        @*<th scope="col">Last Name</th>*@
+                        <th scope="col">Mobile Number</th>
+                        <th scope="col">Email Address</th>
+                        <th scope="col">Remark</th>
+                        @*<th scope="col">Action</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        int count = 1;
+                        foreach (var item in Model)
+                        {
+                            @*<tr class="text-center">*@
+                            <tr>
+                                <td>@count</td>
+                                <td>@item.Name</td>
+                                @*<td>@item.Last_Name</td>*@
+                                <td>@item.Mobile_Number</td>
+                                <td>@item.Email</td>
+                                <td>@item.Remark</td>
+                                @*<td>@item.</td>*@
+
+                            @*<td>
+                                @if (item.MegzineStatus)
+                                {
+                                    <a href="@Url.Action("Unsubscribe", "Magazine", new { id = item.Id })" class="btn btn-danger btn-sm">
+                                        Unsubscribe
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action("", "Magazine", new { id = item.Id })" class="btn btn-danger btn-sm">
+                                        Subscribe
+                                    </a>
+                                }
+                            </td>*@
+
+                            </tr>
+                            count++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-danger">No data available.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+    $(document).ready(function () {
+        $('#postandJob').DataTable({
+            responsive: true,
+            scrollX: true,
+            searching: true,
+            lengthMenu: [[10, 50, 100, 200, -1], [10, 50, 100, 200, "All"]],
+            pageLength: 10
+        });
+    });
+</script>
+
+<style>
+    table.dataTable {
+        border-collapse: collapse !important;
+    }
+
+    table th, table td {
+        white-space: nowrap;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        margin-left: 0.5em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+</style>

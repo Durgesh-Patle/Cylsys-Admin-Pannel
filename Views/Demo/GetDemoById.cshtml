@@ -1,0 +1,153 @@
+﻿@model AdminCylsys.Models.DemoModel
+@{
+    ViewBag.Title = "GetDemoById";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .validation-error {
+        color: red;
+    }
+</style>
+
+<main id="main" class="main">
+    <section class="section">
+        <h5>Edit Request for Demo Enquiries</h5>
+        <hr>
+        <!---Form code start-->
+        <div class="row mt-4">
+            <div class="col-md-4 mb-3 form-outline" style="display:none">
+                <input type="text" class="form-input" placeholder=" " id="demoid" value="@Model.demo_id">
+                <label for="" class="form-label" id="l1">Id</label>
+            </div>
+            <!-- Application ID -->
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="text" class="form-input" id="appName" placeholder=" " value="@Model.application_id" required readonly />
+                <label for="appName" class="form-label" id="l1">Application Name <span class="text-danger">*</span></label>
+                <span id="appNameError" class="validation-error"></span>
+            </div>
+
+            <!-- First Name -->
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="text" class="form-input" id="UserName" placeholder=" " value="@Model.user_name" required readonly />
+                <label for="UserName" class="form-label" id="l1">User Name <span class="text-danger">*</span></label>
+                <span id="FnameError" class="validation-error"></span>
+            </div>
+
+
+            <!-- Email -->
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="email" class="form-input" id="Email" placeholder=" " value="@Model.email_id" required readonly />
+                <label for="Email" class="form-label" id="l1">Email iD  <span class="text-danger">*</span></label>
+                <span id="EmailError" class="validation-error"></span>
+            </div>
+
+            <!-- Contact -->
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="number" class="form-input" id="contactno" placeholder=" " value="@Model.mobile_no" required readonly />
+                <label for="contactno" class="form-label" id="l1">Contact Number  <span class="text-danger">*</span></label>
+                <span id="ContactError" class="validation-error"></span>
+            </div>
+
+            <!-- Country Name -->
+            @*<div class="col-md-12 mb-3 form-outline">
+            <input type="text" class="form-input" id="country" placeholder=" " value="@Model.country_id" required readonly />
+            <label for="country" class="form-label" id="l1">Country <span class="text-danger">*</span> </label>
+            <span id="orgNameError" class="validation-error"></span>
+        </div>*@
+
+            <div class="col-md-12 mb-3 form-outline">
+                <select id="ddlcontry" class="form-select" disabled>
+                    @foreach (var item in ViewBag.country)
+                    {
+                        <option value="@item.Value" @(item.Value == Model.country_id ? "selected ='selected' " : "" )>
+                            @item.Text
+                        </option>
+                    }
+                </select>
+                <label class="lablenew">Country <span class="text-danger">*</span></label>
+                <span id="CountryError" class="text-danger"></span>
+            </div>
+
+            <!-- Country Name -->
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="text" class="form-input" id="details" placeholder=" " value="@Model.details" required readonly />
+                <label for="details" class="form-label" id="l1">Details <span class="text-danger">*</span> </label>
+                <span id="detailsError" class="validation-error"></span>
+            </div>
+
+
+
+            <div class="col-md-12 mb-3 form-outline">
+                <label for="" class="">Attend:</label><br />
+                <input type="radio" id="yes" name="attend" value="Yes"
+                       @(Model.attend == "Yes" ? "checked" : "")>
+                <label for="Yes">Yes</label>&nbsp; &nbsp; &nbsp; &nbsp;
+                <input type="radio" id="no" name="attend" value="No"
+                       @(Model.attend == "No" ? "checked" : "")>
+                <label for="No">No</label>
+            </div>
+
+            <div class="col-md-12 mb-3 form-outline">
+                <select id="attendby" class="form-select">
+                    <option value="">Select</option>
+                    @foreach (var option in ViewBag.AttendByOptions)
+                    {
+                        <option value="@option.Text" @(Model.attend_by == option.Text ? "selected" : "")>@option.Text</option>
+                    }
+                </select>
+                <label for="attendby" class="lablenew" id="l1">Attend By:</label>
+            </div>
+
+
+            <div class="col-md-12 mb-3 text-end">
+
+                <button class="btn btn-primary btn-blue mb-3" id="update">Update</button>
+            </div>
+        </div>
+        <!--Form code end-->
+    </section>
+</main>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#update').click(function () {
+           // debugger
+           
+                let obj = {
+                    demo_id: $('#demoid').val(),
+                    application_id: $('#appName').val(),
+                    user_name: $('#UserName').val(),
+                    email_id: $('#Email').val(),
+                    mobile_no: $('#contactno').val(),
+                    country_id: $('#ddlcontry').val(),
+                    details: $('#details').val(),
+                    attend: $('input[name="attend"]:checked').val(),
+                    attend_by: $('#attendby').val()
+                };
+
+                $.ajax({
+                    url: "/Demo/UpdateDemo",
+                    type: "POST",
+                    data: obj,
+                    success: function (data) {
+                        if (data && data.status) {
+                            alert("Data updated successfully!");
+                            window.location.href = "/Demo/Index";
+                        } else {
+                            alert("Error occurred while updating data.");
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.log("Error:", error);
+                        alert("An error occurred while updating.");
+                    }
+                });
+           
+        });
+    });
+
+   
+
+</script>

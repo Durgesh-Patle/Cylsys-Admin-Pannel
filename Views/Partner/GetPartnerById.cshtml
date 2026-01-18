@@ -1,0 +1,208 @@
+﻿@model AdminCylsys.Models.PartnerModel
+@{
+    ViewBag.Title = "GetPartnerById";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .validation-error{
+        color:red;
+    }
+</style>
+<main id="main" class="main">
+    <section class="section">
+        <h5>Edit Partner</h5>
+        <hr>
+        <!---Form code start-->
+        <div class="row mt-4">
+            <div class="col-md-4 mb-3 form-outline" style="display:none">
+                <input type="text" class="form-input" placeholder=" " id="partnerid" value="@Model.id">
+                <label for="" class="form-label" id="l1">Id</label>
+            </div>
+
+            <!-- First Name -->
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="text" class="form-input" id="Fname" placeholder=" " value="@Model.First_name" required />
+                <label for="Fname" class="form-label" id="l1"> Name <span class="text-danger">*</span></label>
+                <span id="FnameError" class="validation-error"></span>
+            </div>
+
+            <!-- Last Name -->
+            @*<div class="col-md-12 mb-3 form-outline">
+            <input type="text" class="form-input" id="Lname" placeholder=" " required />
+            <label for="Lname" class="form-label" id="l1">Last Name <span class="text-danger">*</span> </label>
+            <span id="LnameError" class="validation-error"></span>
+        </div>*@
+
+            <!-- Email -->
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="email" class="form-input" id="Email" placeholder=" " value="@Model.Email" required />
+                <label for="Email" class="form-label" id="l1">Email  <span class="text-danger">*</span></label>
+                <span id="EmailError" class="validation-error"></span>
+            </div>
+
+            <!-- Contact -->
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="number" class="form-input" id="contactno" placeholder=" " value="@Model.ContactNo" required />
+                <label for="contactno" class="form-label" id="l1">Contact Number  <span class="text-danger">*</span></label>
+                <span id="ContactError" class="validation-error"></span>
+            </div>
+
+            <!-- Organization Name -->
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="text" class="form-input" id="orgName" placeholder=" " value="@Model.Organization_name" required />
+                <label for="orgName" class="form-label" id="l1">Company Name <span class="text-danger">*</span> </label>
+                <span id="orgNameError" class="validation-error"></span>
+            </div>
+
+            <!-- Organization Type -->
+            <div class="col-md-12 mb-3 form-outline">
+                @*@Html.DropDownList("country", ViewBag.orga as SelectList, "Select", new
+            {
+            @class = "form-select",
+            id = "org_type",
+            })*@
+                <select id="org_type" class="form-select">
+                    <option>Select</option>
+                    @foreach (var item in ViewBag.orga)
+                    {
+                        <option value="@item.Value" @(item.Value == Model.Organization_type_id ? "selected ='selected' " : "" )>
+                            @item.Text
+                        </option>
+                    }
+                </select>
+                <label class="lablenew">Partnership Type <span class="text-danger">*</span></label>
+                <span id="orgTypeError" class="validation-error"></span>
+            </div>
+
+            <!-- Expectations -->
+            @*<div class="col-md-12 mb-3 form-outline">
+            <input type="text" class="form-input" id="expect" placeholder=" " required />
+            <label for="expect" class="form-label" id="l1">Expectations</label>
+            <span id="expectError" class="validation-error"></span>
+        </div>*@
+
+            <div class="col-md-12 mb-3 form-outline">
+                <label for="" class="">Attend:</label><br />
+                <input type="radio" id="yes" name="attend" value="Yes"
+                       @(Model.attend == "Yes" ? "checked" : "")>
+                <label for="Yes">Yes</label>&nbsp; &nbsp; &nbsp; &nbsp;
+                <input type="radio" id="no" name="attend" value="No"
+                       @(Model.attend == "No" ? "checked" : "")>
+                <label for="No">No</label>
+            </div>
+
+            <div class="col-md-12 mb-3 form-outline">
+                <select id="attendby" class="form-select">
+                    <option value="">Select</option>
+                    @foreach (var option in ViewBag.AttendByOptions)
+                    {
+                        <option value="@option.Text" @(Model.attend_by == option.Text ? "selected" : "")>@option.Text</option>
+                    }
+                </select>
+                <label for="attendby" class="lablenew" id="l1">Attend By:</label>
+            </div>
+
+
+            <div class="col-md-12 mb-3 text-end">
+                @*<input type="submit" id="save" class="btn btn-primary btn-blue mb-3" value="Save" />*@
+                <button class="btn btn-primary btn-blue mb-3" id="update">Update</button>
+            </div>
+        </div>
+        <!--Form code end-->
+    </section>
+</main>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#update').click(function () {
+           // debugger
+            if (validateInput()) {
+                let obj = {
+                    id: $('#partnerid').val(),
+                    First_name: $('#Fname').val(),
+                    Email: $('#Email').val(),
+                    ContactNo: $('#contactno').val(),
+                    Organization_name: $('#orgName').val(),
+                    Organization_type: $('#org_type').val(),
+                    attend: $('input[name="attend"]:checked').val(),
+                    attend_by: $('#attendby').val()
+                };
+
+                $.ajax({
+                    url: "/Partner/UpdatePartner",
+                    type: "POST",
+                    data: obj,
+                    success: function (data) {
+                        if (data && data.status) {
+                            alert("Data updated successfully!");
+                            window.location.href = "/Partner/Index";
+                        } else {
+                            alert("Error occurred while updating data.");
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.log("Error:", error);
+                        alert("An error occurred while updating.");
+                    }
+                });
+            }
+        });
+    });
+
+    // Input validation function
+    function validateInput() {
+        let isValid = true;
+
+        if (!$('#Fname').val()) {
+            $('#FnameError').text("Name is required");
+            isValid = false;
+        } else {
+            $('#FnameError').text("");
+        }
+
+        if (!$('#Email').val()) {
+            $('#EmailError').text("Email is required");
+            isValid = false;
+        } else {
+            $('#EmailError').text("");
+        }
+
+        if (!$('#contactno').val() || !/^\d{10}$/.test($('#contactno').val())) {
+            $('#ContactError').text("Phone No is required and should be 10 digits");
+            isValid = false;
+        } else {
+            $('#ContactError').text("");
+        }
+
+        if (!$('#orgName').val()) {
+            $('#orgNameError').text("Organisation Name is required");
+            isValid = false;
+        } else {
+            $('#orgNameError').text("");
+        }
+
+        if ($('#org_type').val() === "Select") {
+            $('#orgTypeError').text("Organisation Type is required");
+            isValid = false;
+        } else {
+            $('#orgTypeError').text("");
+        }
+
+        //if (!$('#requirementBrief').val()) {
+        //    $('#requirementBriefError').text("Requirement Brief is required");
+        //    isValid = false;
+        //} else {
+        //    $('#requirementBriefError').text("");
+        //}
+
+        //if (!$('input[name="attend"]:checked').val()) {
+        //    $('#attendError').text("Please select an attendance option");
+        //    isValid = false;
+        //} else {
+        //    $('#attendError').text("");
+        //}
+
+        return isValid;
+    }
+</script>

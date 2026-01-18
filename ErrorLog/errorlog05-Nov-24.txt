@@ -1,0 +1,12 @@
+DD-11-2024 14-10-03	The error while getting Demo Request by Id is:System.IndexOutOfRangeException: The column name 'attend' does not exist in the result set.
+   at MySqlConnector.Core.ResultSet.GetOrdinal(String name) in /_/src/MySqlConnector/Core/ResultSet.cs:line 349
+   at MySqlConnector.Core.Row.get_Item(String name) in /_/src/MySqlConnector/Core/Row.cs:line 442
+   at AdminCylsys.DAL.DemoClass.GetDemoReqById(Int32 id) in D:\PROJECTS\AdminCylsys\DAL\DemoClass.cs:line 165
+DD-11-2024 14-10-07	The error while getting Demo Request by Id is:System.IndexOutOfRangeException: The column name 'attend' does not exist in the result set.
+   at MySqlConnector.Core.ResultSet.GetOrdinal(String name) in /_/src/MySqlConnector/Core/ResultSet.cs:line 349
+   at MySqlConnector.Core.Row.get_Item(String name) in /_/src/MySqlConnector/Core/Row.cs:line 442
+   at AdminCylsys.DAL.DemoClass.GetDemoReqById(Int32 id) in D:\PROJECTS\AdminCylsys\DAL\DemoClass.cs:line 165
+DD-11-2024 14-10-39	The error while getting Demo Request by Id is:System.IndexOutOfRangeException: The column name 'attend' does not exist in the result set.
+   at MySqlConnector.Core.ResultSet.GetOrdinal(String name) in /_/src/MySqlConnector/Core/ResultSet.cs:line 349
+   at MySqlConnector.Core.Row.get_Item(String name) in /_/src/MySqlConnector/Core/Row.cs:line 442
+   at AdminCylsys.DAL.DemoClass.GetDemoReqById(Int32 id) in D:\PROJECTS\AdminCylsys\DAL\DemoClass.cs:line 165

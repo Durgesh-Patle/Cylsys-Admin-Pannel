@@ -1,0 +1,180 @@
+﻿@model AdminCylsys.Models.RequestQuoteModel
+@{
+    ViewBag.Title = "GetRequestById";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Edit Request</h2>
+
+<main id="main" class="main">
+    <section class="section">
+        <h5>Edit Request</h5>
+        <hr>
+        <!-- Form code start -->
+        <div class="row mt-4">
+            <div class="col-md-4 mb-3 form-outline" style="display:none">
+                <input type="text" class="form-input" placeholder=" " id="requestid" value="@Model.id">
+                <label for="" class="form-label" id="l1">Id</label>
+            </div>
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="text" class="form-input" id="name" placeholder=" " required value="@Model.name" />
+                <label for="" class="form-label" id="l1">Name  <span class="text-danger">*</span></label>
+                <span id="nameError" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="email" class="form-input" id="email" placeholder=" " required value="@Model.email" />
+                <label for="" class="form-label" id="l1">Email <span class="text-danger">*</span> </label>
+                <span id="emailError" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-12 mb-3 form-outline">
+                <input type="tel" class="form-input" id="phoneNo" placeholder=" " required pattern="[0-9]{10}" value="@Model.phoneNo" />
+                <label for="" class="form-label" id="l1">Phone No <span class="text-danger">*</span></label>
+                <span id="phoneNoError" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-12 mb-3 form-outline">
+                <select id="services" class="form-select">
+                    <option>Select</option>
+                    @foreach (var item in ViewBag.orga)
+                    {
+                        <option value="@item.Value" @(item.Value == Model.service_id ? "selected ='selected' " : "" )>
+                            @item.Text
+                        </option>
+                    }
+                </select>
+
+                <label class="lablenew">Services  <span class="text-danger">*</span></label>
+                <span id="servicesError" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-12 mb-3 form-outline">
+                <textarea class="form-input" id="requirementBrief" required>@Model.requirementBrief</textarea>
+                <label for="" class="form-label" id="l1">Requirement Brief  <span class="text-danger">*</span></label>
+                <span id="requirementBriefError" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-12 mb-3 form-outline">
+                <label for="" class="">Attend:</label><br />
+                <input type="radio" id="yes" name="attend" value="Yes"
+                       @(Model.attend == "Yes" ? "checked" : "")>
+                <label for="Yes">Yes</label>&nbsp; &nbsp; &nbsp; &nbsp;
+                <input type="radio" id="no" name="attend" value="No"
+                       @(Model.attend == "No" ? "checked" : "")>
+                <label for="No">No</label>
+            </div>          
+
+            <div class="col-md-12 mb-3 form-outline">
+                <select id="attendby" class="form-select">
+                    <option value="">Select</option>
+                    @foreach (var option in ViewBag.AttendByOptions)
+                    {
+                        <option value="@option.Text" @(Model.attend_by == option.Text ? "selected" : "")>@option.Text</option>
+                    }
+                </select>
+                <label for="attendby" class="lablenew" id="l1">Attend By:</label>
+            </div>
+
+
+
+            <div class="col-md-12 mb-3 text-end">
+                <br />
+                @*<input type="submit" id="save" class="btn btn-primary btn-blue mb-3" value="Save" />*@
+                <button class="btn btn-primary btn-blue mb-3" id="update">Update</button>
+            </div>
+        </div>
+
+        <!-- Form code end -->
+    </section>
+</main>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#update').click(function () {
+            debugger
+            if (validateInput()) {
+                let obj = {
+                    id: $('#requestid').val(),
+                    name: $('#name').val(),
+                    email: $('#email').val(),
+                    phoneNo: $('#phoneNo').val(),
+                    services: $('#services').val(),
+                    requirementBrief: $('#requirementBrief').val(),
+                    attend: $('input[name="attend"]:checked').val(),
+                    attend_by: $('#attendby').val()
+                };
+
+                $.ajax({
+                    url: "/RequestQuote/UpdateQuote",
+                    type: "POST",
+                    data: obj,
+                    success: function (data) {
+                        if (data && data.status) {
+                            alert("Data updated successfully!");
+                            window.location.href = "/RequestQuote/AllRequestQuote";
+                        } else {
+                            alert("Error occurred while updating data.");
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.log("Error:", error);
+                        alert("An error occurred while updating.");
+                    }
+                });
+            }
+        });
+    });
+
+    // Input validation function
+    function validateInput() {
+        let isValid = true;
+
+        if (!$('#name').val()) {
+            $('#nameError').text("Name is required");
+            isValid = false;
+        } else {
+            $('#nameError').text("");
+        }
+
+        if (!$('#email').val()) {
+            $('#emailError').text("Email is required");
+            isValid = false;
+        } else {
+            $('#emailError').text("");
+        }
+
+        if (!$('#phoneNo').val() || !/^\d{10}$/.test($('#phoneNo').val())) {
+            $('#phoneNoError').text("Phone No is required and should be 10 digits");
+            isValid = false;
+        } else {
+            $('#phoneNoError').text("");
+        }
+
+        if ($('#services').val() === "Select") {
+            $('#servicesError').text("Service selection is required");
+            isValid = false;
+        } else {
+            $('#servicesError').text("");
+        }
+
+        if (!$('#requirementBrief').val()) {
+            $('#requirementBriefError').text("Requirement Brief is required");
+            isValid = false;
+        } else {
+            $('#requirementBriefError').text("");
+        }
+
+        //if (!$('input[name="attend"]:checked').val()) {
+        //    $('#attendError').text("Please select an attendance option");
+        //    isValid = false;
+        //} else {
+        //    $('#attendError').text("");
+        //}
+
+        return isValid;
+    }
+</script>
+
+

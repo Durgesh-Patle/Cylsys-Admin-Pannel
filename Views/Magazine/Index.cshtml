@@ -1,0 +1,102 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main id="main" class="main">
+    <section class="section">
+        <div class="container mt-4">
+            <div class="card rounded-3">
+                <div class="card-header">
+                    <h5 class="mb-0">Magazine Page</h5>
+                </div>
+
+                <div class="card-body">
+                    <form id="magazineForm" enctype="multipart/form-data">
+                        <div class="row g-3">
+                            <div class="col-md-6 form-outline mb-3">
+                                <input type="text" class="form-input" id="firstName" placeholder=" " name="Name" required>
+                                <label for="firstName" class="form-label">Name <span class="text-danger">*</span></label>
+                            </div>
+
+                            @*<div class="col-md-6 form-outline mb-3">
+                                <input type="text" class="form-input" id="lastName" placeholder=" " name="Last_Name" required>
+                                <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                            </div>*@
+
+                            <div class="col-md-6 form-outline mb-3">
+                                <input type="tel" class="form-input" id="mobileNumber" placeholder=" " name="Mobile_Number" required>
+                                <label for="mobileNumber" class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                            </div>
+
+                            <div class="col-md-6 form-outline mb-3">
+                                <input type="email" class="form-input" id="email" placeholder=" " name="Email" required>
+                                <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                            </div>
+
+                            <div class="col-md-6 form-outline mb-3">
+                                <textarea class="form-input" id="remark" rows="4" placeholder=" " name="Remark" required></textarea>
+                                <label for="remark" class="form-label">Remark <span class="text-danger">*</span></label>
+                            </div>
+
+                            <div class="col-12 text-end mt-2">
+                                <button type="submit" class="btn btn-primary">Save</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    debugger
+    $(document).ready(function () {
+        $('#magazineForm').on('submit', function (e) {
+            //e.preventDefault();
+
+            var isValid = true;
+
+            $(this).find('[required]').each(function () {
+                if ($.trim($(this).val()) === "") {
+                    isValid = false;
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            if (!isValid) {
+                alert('Please fill all the required fields.');
+                return;
+            }
+
+            var formData = $(this).serialize();
+            console.log(formData);
+            debugger
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("AddTittleMagazine", "Magazine")',
+                data: formData,
+                success: function (response) {
+                    console.log(response, "Responceeeee");
+                    if (response.status) {
+                      console.log(response, "Responceeeee");
+
+                        alert(response.Message);
+                        $('#magazineForm')[0].reset();
+                        window.location.href = '/Magazine/GetMagazine';
+                    } else {
+                        alert("Submission failed.");
+                    }
+                },
+                error: function () {
+                    alert("An error occurred while submitting the form.");
+                }
+            });
+        });
+    });
+</script>
